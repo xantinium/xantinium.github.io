@@ -1,1 +1,0 @@
-vless://04ca1479-3544-45ac-b40c-62f990795726@147.45.79.176:443?encryption=none&fp=firefox&pbk=QPTmaol0PdtwRZrcO8RxJLl1FSNhcok7LrCz-tTXmV4&security=reality&sid=4ad404d88e&sni=www.cloudflare.com&spx=%2F96424b591db97ad&support-x25519mlkem768=true&type=tcp#v2bxrn5iks
