@@ -1,13 +1,19 @@
 (function () {
     'use strict';
 
-    var HOST_SELECTOR = '.the-sidebar_sidebar';
+    // легаси-шаблон + React-приложение (CSS-модули: the-sidebar-module_sidebars__<hash>)
+    var HOST_SELECTOR = '.the-sidebar_sidebar, [class*="the-sidebar-module_sidebars"]';
     var CANVAS_CLASS = 'sidebar-snow-canvas';
 
     function boot() {
         var host = document.querySelector(HOST_SELECTOR);
         if (!host || host.querySelector('.' + CANVAS_CLASS)) {
             return;
+        }
+
+        // в React-версии у контейнера может не быть контекста позиционирования
+        if (window.getComputedStyle(host).position === 'static') {
+            host.style.position = 'relative';
         }
 
         var canvas = document.createElement('canvas');
