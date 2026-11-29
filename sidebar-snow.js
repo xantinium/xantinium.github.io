@@ -1,8 +1,8 @@
 (function () {
     'use strict';
 
-    // легаси-шаблон + React-приложение (CSS-модули: the-sidebar-module_sidebars__<hash>)
-    var HOST_SELECTOR = '.the-sidebar_sidebar, [class*="the-sidebar-module_sidebars"]';
+    // легаси-шаблон + React-приложение (CSS-модули: the-sidebar-module_sidebar__<hash>)
+    var HOST_SELECTOR = '.the-sidebar_sidebar, [class*="the-sidebar-module_sidebar__"]';
     var CANVAS_CLASS = 'sidebar-snow-canvas';
 
     function boot() {
