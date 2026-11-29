@@ -7,8 +7,11 @@
 
     function boot() {
         var host = document.querySelector(HOST_SELECTOR);
-        if (!host || host.querySelector('.' + CANVAS_CLASS)) {
-            return;
+        if (!host) {
+            return false;   // элемент ещё не отрендерен — попробуем позже
+        }
+        if (host.querySelector('.' + CANVAS_CLASS)) {
+            return true;    // уже смонтировано
         }
 
         // в React-версии у контейнера может не быть контекста позиционирования
@@ -42,7 +45,7 @@
         var engine = createWebGLEngine(canvas) || createCanvas2DEngine(canvas);
         if (!engine) {
             canvas.remove();
-            return;
+            return true;    // ни WebGL, ни 2D — ретраи бессмысленны
         }
 
         var rafId = 0;
@@ -104,6 +107,8 @@
                 start();
             }
         });
+
+        return true;
     }
 
     /* ---------- WebGL: анимация полностью на GPU ---------- */
@@ -336,9 +341,24 @@
         return { resize: resize, render: render };
     }
 
+    /* ---------- поиск сайдбара: 5 попыток с экспоненциальной задержкой ---------- */
+
+    var RETRY_DELAYS = [500, 1000, 2000, 4000];
+
+    function bootWithRetry(index) {
+        if (boot() || index >= RETRY_DELAYS.length) {
+            return;
+        }
+        window.setTimeout(function () {
+            bootWithRetry(index + 1);
+        }, RETRY_DELAYS[index]);
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
+        document.addEventListener('DOMContentLoaded', function () {
+            bootWithRetry(0);
+        });
     } else {
-        boot();
+        bootWithRetry(0);
     }
 })();
